@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposta · Site da Royal Barbershop</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230C0C0C'/%3E%3Cpath d='M14 44l4-22 9 9 5-13 5 13 9-9 4 22z' fill='none' stroke='%23C9A24A' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE proposta comercial para o dono da Royal: direta, próxima, sem jargão
+   IDEA a proposta tem a cara do site que ela vende: preto, dourado e creme, títulos condensados
+   PICTURE as telas reais do protótipo em molduras de celular e de navegador
+   COLOUR preto #0C0C0C, ouro #C9A24A, creme #F2E8D0, as cores da marca no Instagram
+   TYPE Bebas Neue nos títulos, Inter nos textos, como no site
+   LAYOUT capa em duas colunas (texto e telas); depois folhas numeradas, uma coluna larga */
+:root {
+  color-scheme: dark;
+  --preto: #0C0C0C; --preto-2: #111; --carvao: #161616; --borda: #262626;
+  --ouro: #C9A24A; --ouro-claro: #E3C477; --creme: #F2E8D0;
+  --texto: #E8E1D2; --texto-2: #B4AC9E; --apagado: #8C8478;
+  --display: 'Bebas Neue', sans-serif; --corpo: 'Inter', system-ui, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--preto); color: var(--texto); font: 16.5px/1.65 var(--corpo); overflow-x: hidden; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: .95; letter-spacing: .5px; color: var(--creme); margin: 0; }
+p { margin: 0 0 14px; }
+a { color: var(--ouro); }
+img { max-width: 100%; height: auto; display: block; }
+.ouro { color: var(--ouro); }
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: max(5vw, 18px); }
+.folha { padding-block: clamp(56px, 8vw, 104px); }
+.folha + .folha { border-top: 1px solid #1f1f1f; }
+.folha--escura { background: var(--preto-2); }
+.cabec { display: flex; justify-content: space-between; gap: 12px; font-size: 11.5px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--ouro); padding-bottom: 12px; border-bottom: 1px solid var(--borda); margin-bottom: 30px; }
+.cabec span:last-child { color: var(--apagado); }
+.folha h2 { font-size: clamp(46px, 6.4vw, 84px); margin-bottom: 18px; text-wrap: balance; }
+.intro { color: var(--texto-2); max-width: 680px; font-size: 17px; }
+
+/* botões no estilo do site: retos; no hover, as pontas ganham um corte de tesoura em V */
+.btn { display: inline-flex; align-items: stretch; min-height: 52px; border: 1px solid var(--ouro); text-decoration: none; }
+.btn span { display: flex; align-items: center; padding: 0 22px; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.btn { clip-path: polygon(0 0, 100% 0, 100% 50%, 100% 100%, 0 100%, 0 50%); transition: clip-path .22s ease-out; }
+.btn:hover, .btn:focus-visible { clip-path: polygon(0 0, 100% 0, calc(100% - 11px) 50%, 100% 100%, 0 100%, 11px 50%); }
+.btn span { transition: background-color .22s, color .22s; }
+.btn--cheio span { background: var(--ouro); color: var(--preto); }
+.btn:hover span { color: var(--preto); background: var(--ouro-claro); }
+
+/* molduras */
+.tel { border: 8px solid #1d1d1d; border-radius: 34px; overflow: hidden; background: #1d1d1d; box-shadow: 0 22px 50px rgba(0,0,0,.6), 0 0 0 1px #2c2c2c; flex: none; }
+.navegador { border-radius: 10px; overflow: hidden; background: #1d1d1d; box-shadow: 0 22px 50px rgba(0,0,0,.6), 0 0 0 1px #2c2c2c; }
+.navegador__barra { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: #1d1d1d; }
+.navegador__barra b { width: 11px; height: 11px; border-radius: 50%; background: #3a3a3a; }
+.navegador__barra span { flex: 1; margin-left: 10px; padding: 4px 12px; border-radius: 6px; background: #121212; color: var(--apagado); font-size: 12px; }
+
+/* capa */
+.capa { position: relative; overflow: hidden; border-bottom: 1px solid #1f1f1f; }
+.capa .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-block: clamp(36px, 5vw, 64px) 0; }
+.marca { margin-bottom: 30px; }
+.marca img { width: 170px; }
+.capa h1 { font-size: clamp(52px, 5.8vw, 86px); line-height: .9; }
+.capa .lead { font-size: 18.5px; color: var(--texto-2); margin: 26px 0 30px; max-width: 540px; }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+.capa .nota { font-size: 13.5px; color: var(--apagado); margin-top: 28px; padding-bottom: clamp(36px, 5vw, 64px); max-width: 520px; }
+.telas-capa { display: flex; gap: 18px; justify-content: center; align-items: flex-end; align-self: end; }
+.telas-capa .tel { width: min(47%, 268px); }
+.telas-capa .tel:first-child { margin-bottom: -70px; }
+.telas-capa .tel:last-child { margin-bottom: -130px; }
+
+/* faixa dourada inclinada, como no site */
+.faixa { background: var(--ouro); transform: rotate(-1.5deg); margin: 54px -40px 0; padding: 13px 0; overflow: hidden; white-space: nowrap; position: relative; z-index: 2; }
+.faixa span { font-family: var(--display); font-size: 24px; letter-spacing: 4px; color: var(--preto); }
+
+/* números */
+.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 34px; border: 1px solid var(--borda); }
+.num { padding: 26px 28px; border: 1px solid var(--borda); }
+.num b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(54px, 6vw, 76px); line-height: 1; color: var(--creme); }
+.num span { display: block; margin-top: 8px; font-size: 14.5px; color: var(--texto-2); }
+.num--creme { background: var(--creme); }
+.num--creme b { color: var(--preto); }
+.num--creme span { color: #4A443B; }
+.num--ouro b { color: var(--ouro); }
+.problemas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.problema { border: 1px solid var(--borda); padding: 22px 24px; background: var(--preto); }
+.problema h3 { font-size: 30px; margin-bottom: 8px; }
+.problema p { margin: 0; color: var(--texto-2); font-size: 15.5px; }
+.problema .efeito { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #333; color: var(--texto); }
+.problema .efeito b { color: var(--ouro); }
+
+/* como fica */
+.vitrine { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 34px; align-items: end; margin-top: 34px; }
+.legenda { margin-top: 14px; font-size: 14px; color: var(--apagado); }
+.legenda b { color: var(--ouro); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 12px; margin-right: 6px; }
+.percorra { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 34px; align-items: start; margin-top: 64px; }
+.percorra h3 { font-size: 40px; margin-bottom: 10px; grid-column: 1 / -1; }
+.rolagem { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ouro) #1d1d1d; }
+.navegador .rolagem { height: 560px; }
+.tel .rolagem { height: 560px; }
+.dica { font-size: 13.5px; color: var(--apagado); grid-column: 1 / -1; margin: 0; }
+
+/* seção por seção */
+.secoes { display: grid; gap: 22px; margin-top: 40px; }
+.secao-site { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 40px; align-items: start; border: 1px solid var(--borda); background: var(--preto); padding: 30px; }
+.secao-site__img { border: 1px solid #2a2a2a; box-shadow: 0 16px 36px rgba(0,0,0,.55); }
+.secao-site__txt { position: sticky; top: 24px; }
+.secao-site__n { font-family: var(--display); font-size: 22px; letter-spacing: 3px; color: var(--ouro); }
+.secao-site h3 { font-size: clamp(40px, 4.4vw, 58px); margin: 4px 0 16px; }
+.secao-site ul { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 9px; }
+.secao-site li { position: relative; padding-left: 22px; color: var(--texto-2); }
+.secao-site li::before { content: ""; position: absolute; left: 0; top: 10px; width: 9px; height: 9px; background: var(--ouro); transform: rotate(45deg); }
+.porque { border-left: 3px solid var(--ouro); background: #151209; padding: 14px 18px; color: var(--texto); font-size: 15.5px; margin: 0; }
+.porque b { color: var(--ouro); }
+.secao-site .navegador { margin-top: 22px; }
+.mini { margin: 22px 0 0; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: end; }
+.mini .tel { border-width: 6px; border-radius: 26px; }
+
+/* o que vem junto */
+.junto { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 34px; }
+.item { border: 1px solid var(--borda); padding: 24px; background: var(--preto); }
+.item h3 { font-size: 30px; margin-bottom: 10px; }
+.item p { margin: 0; color: var(--texto-2); font-size: 15.5px; }
+.item small { display: block; margin-top: 12px; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--apagado); }
+.item--destaque { background: var(--creme); border-color: var(--creme); }
+.item--destaque h3 { color: var(--preto); }
+.item--destaque p { color: #3b362e; }
+.item--destaque small { color: #6b6356; }
+
+/* investimento */
+.pacotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--borda); margin-top: 34px; }
+.pac { padding: 32px 28px; display: flex; flex-direction: column; border: 1px solid var(--borda); }
+.pac--rec { background: var(--creme); color: var(--preto); }
+.pac__topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pac h3 { font-size: 50px; }
+.pac--rec h3 { color: var(--preto); }
+.selo { background: var(--preto); color: var(--ouro); font-size: 11px; font-weight: 700; letter-spacing: 2px; padding: 7px 11px; text-transform: uppercase; }
+.pac__resumo { color: var(--apagado); font-size: 14.5px; margin: 6px 0 0; }
+.pac--rec .pac__resumo { color: #5b5447; }
+.valor { font-family: var(--display); font-size: 64px; line-height: 1; color: var(--creme); margin: 20px 0 4px; white-space: nowrap; }
+.valor small { font-size: 22px; color: var(--apagado); }
+.pac--rec .valor { color: var(--preto); }
+.pac ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 15px; }
+.pac li { position: relative; padding-left: 22px; }
+.pac li::before { content: ""; position: absolute; left: 0; top: 9px; width: 9px; height: 9px; background: var(--ouro); transform: rotate(45deg); }
+.pac--rec li::before { background: var(--preto); }
+.pac li.mais { font-weight: 600; }
+.pac__prazo { margin-top: auto; padding-top: 20px; font-size: 12.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--ouro); }
+.pac--rec .pac__prazo { color: var(--preto); }
+.condicoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.condicoes > div { border: 1px solid var(--borda); padding: 22px 24px; font-size: 15px; color: var(--texto-2); }
+.condicoes h3 { font-size: 28px; margin-bottom: 10px; }
+.condicoes ul { margin: 0; padding-left: 18px; }
+.condicoes li { margin-bottom: 6px; }
+.conta { margin-top: 16px; border-left: 3px solid var(--ouro); background: #151209; padding: 16px 20px; font-size: 15.5px; }
+.conta b { color: var(--ouro); }
+
+/* prazo e lista */
+.tempo { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; counter-reset: passo; }
+.tempo li { border-top: 3px solid var(--borda); padding-top: 14px; font-size: 15px; color: var(--texto-2); counter-increment: passo; }
+.tempo li::before { content: "0" counter(passo); display: block; font-family: var(--display); font-size: 34px; color: var(--ouro); line-height: 1; margin-bottom: 6px; }
+.tempo li:last-child { border-color: var(--ouro); }
+.tempo b { display: block; color: var(--creme); font-size: 16px; }
+.check { margin: 34px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; }
+.check li { position: relative; padding-left: 34px; }
+.check li::before { content: ""; position: absolute; left: 0; top: 3px; width: 20px; height: 20px; border: 2px solid var(--ouro); }
+
+/* fecho */
+.fecho { background: var(--ouro); color: var(--preto); padding-block: clamp(48px, 7vw, 88px); }
+.fecho .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; }
+.fecho h2 { color: var(--preto); font-size: clamp(44px, 5.6vw, 74px); }
+.fecho p { margin: 12px 0 0; max-width: 620px; }
+.fecho .btn { border-color: var(--preto); }
+.fecho .btn span { background: var(--preto); color: var(--ouro); }
+.fecho .btn:hover span { background: #222; color: var(--ouro-claro); }
+.assinatura { font-size: 13px; color: var(--apagado); padding-block: 26px; }
+
+@media (max-width: 960px) {
+  .capa .wrap, .vitrine, .percorra { grid-template-columns: minmax(0, 1fr); }
+  .telas-capa .tel:first-child, .telas-capa .tel:last-child { margin-bottom: -50px; }
+  .vitrine .tel, .percorra .tel { width: min(280px, 80%); margin-inline: auto; }
+  .junto, .pacotes { grid-template-columns: minmax(0, 1fr); }
+  .tempo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .secao-site { grid-template-columns: 220px minmax(0, 1fr); gap: 26px; padding: 22px; }
+}
+@media (max-width: 680px) {
+  .nums, .problemas, .condicoes, .check, .tempo { grid-template-columns: minmax(0, 1fr); }
+  .secao-site { grid-template-columns: minmax(0, 1fr); }
+  .secao-site__img { width: min(260px, 78%); margin-inline: auto; }
+  .secao-site__txt { position: static; }
+  .secao-site .navegador { display: none; }
+  .mini { grid-template-columns: 150px minmax(0, 1fr); }
+  .navegador .rolagem { height: 380px; }
+  .cabec { font-size: 10.5px; letter-spacing: .12em; }
+  .fecho .wrap { grid-template-columns: minmax(0, 1fr); }
+  .pac__topo { flex-wrap: wrap; }
+}
+@media print {
+  .rolagem { height: auto !important; max-height: 1100px; overflow: hidden; }
+  .percorra { display: none; }
+  .folha, .secao-site { break-inside: avoid; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .btn span { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="capa">
+  <div class="wrap">
+    <div>
+      <div class="marca"><img src="img/logo-royal.png" alt="Royal Barbershop, desde 2025" width="480" height="330"></div>
+      <div class="cabec"><span>Royal Barbershop · Proposta</span><span>Dezembro de 2026</span></div>
+      <h1>O site da Royal: <span class="ouro">o cliente vê, escolhe e agenda</span></h1>
+      <p class="lead">Uma página com a cara da Royal, que vira o link do Google e da bio do Instagram. O cliente vê serviços, preços e planos, escolhe o dia e o horário, e a mensagem chega pronta no WhatsApp da barbearia.</p>
+      <div class="acoes">
+        <a class="btn btn--cheio" href="#como-fica"><span>Ver como fica</span></a>
+        <a class="btn" href="#investimento"><span class="ouro">Ver o investimento</span></a>
+      </div>
+      <p class="nota">Proposta da Mocoronga Studio para a Royal Barbershop. As imagens são do site já montado. Os espaços marcados "[FOTO]" recebem as fotos reais da Royal, e as datas da agenda são só de exemplo.</p>
+    </div>
+    <div class="telas-capa">
+      <div class="tel"><img src="telas/cel-capa.jpg" alt="Primeira tela do site no celular: logo da Royal, botão Agendar, botão de menu e o título Royal Barbershop" width="780" height="1688"></div>
+      <div class="tel"><img src="telas/cel-flutuante.jpg" alt="Planos de assinatura no celular, com o botão redondo do WhatsApp no canto da tela" width="780" height="1688"></div>
+    </div>
+  </div>
+  <div class="faixa" aria-hidden="true"><span>ROYAL BARBERSHOP ✦ ATENDIMENTO VIP ✦ ESTILO ✦ EXCELÊNCIA ✦ ROYAL BARBERSHOP ✦ ATENDIMENTO VIP ✦ ESTILO ✦ EXCELÊNCIA ✦ ROYAL BARBERSHOP ✦ ATENDIMENTO VIP ✦</span></div>
+</header>
+
+<main>
+
+<section class="folha" id="partida">
+  <div class="wrap">
+    <div class="cabec"><span>Royal · Proposta do site</span><span>01 · Ponto de partida</span></div>
+    <h2>Nota máxima no Google, <span class="ouro">e a barbearia que menos aparece</span></h2>
+    <p class="intro">A Royal já tem o mais difícil: atendimento que os clientes elogiam e uma marca bonita. O que falta é um lugar para onde mandar quem procura a barbearia no Google e no Instagram. Levantamento feito em 3 de dezembro de 2026.</p>
+    <div class="nums">
+      <div class="num num--creme"><b>5,0</b><span>nota no Google, a máxima, de clientes que elogiam o atendimento</span></div>
+      <div class="num"><b>12</b><span>avaliações no Google; a mais recente é de uns 7 meses atrás</span></div>
+      <div class="num num--ouro"><b>75 a 410</b><span>avaliações das outras barbearias do Parque 10, como a Os Manos, na mesma avenida</span></div>
+    </div>
+    <div class="problemas">
+      <div class="problema"><h3>O link do Google está quebrado</h3><p>O campo "site" abre um encurtador grátis com anúncio de outra empresa, que não leva a lugar nenhum.</p><p class="efeito"><b>Efeito:</b> quem clica acha que é golpe e desiste.</p></div>
+      <div class="problema"><h3>A bio do Instagram não tem link</h3><p>As artes dizem "Agende seu corte já!", mas não há onde clicar.</p><p class="efeito"><b>Efeito:</b> o cliente precisa procurar o número e puxar conversa.</p></div>
+      <div class="problema"><h3>Os planos só existem em arte</h3><p>O VIP e o Royal são receita todo mês, mas não há uma página onde o cliente veja e assine.</p><p class="efeito"><b>Efeito:</b> a assinatura depende de alguém perguntar.</p></div>
+      <div class="problema"><h3>Informação desencontrada</h3><p>Nome diferente no Google e no Instagram, horário de quinta que não bate e uma resposta citando outro bairro.</p><p class="efeito"><b>Efeito:</b> passa descuido para quem ainda não conhece a Royal.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="folha folha--escura" id="como-fica">
+  <div class="wrap">
+    <div class="cabec"><span>Royal · Proposta do site</span><span>02 · Como fica</span></div>
+    <h2>No computador e no celular, <span class="ouro">com a cara da Royal</span></h2>
+    <p class="intro">Preto, dourado e creme, os títulos altos e a coroa: o mesmo visual das artes do Instagram. O site se ajusta sozinho ao tamanho da tela, e a versão de celular foi pensada primeiro, porque é por ali que chega quase todo cliente.</p>
+    <div class="vitrine">
+      <figure style="margin:0">
+        <div class="navegador"><div class="navegador__barra"><b></b><b></b><b></b><span>royalbarber.com.br</span></div><img src="telas/pc-capa.jpg" alt="Primeira tela do site no computador: menu no topo, título Royal Barbershop, botões Agendar horário e Serviços e preços, e o espaço para a foto do barbeiro" width="2160" height="1350"></div>
+        <figcaption class="legenda"><b>Computador</b>O logo da Royal e o menu ficam fixos no topo enquanto o cliente rola a página.</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <div class="tel"><img src="telas/cel-capa.jpg" alt="Primeira tela do site no celular" width="780" height="1688"></div>
+        <figcaption class="legenda"><b>Celular</b>Topo enxuto, com o menu recolhido, e tudo em uma coluna com botões grandes para o dedo.</figcaption>
+      </figure>
+    </div>
+
+    <div class="percorra">
+      <h3>A página inteira, <span class="ouro">de cima a baixo</span></h3>
+      <div class="navegador"><div class="navegador__barra"><b></b><b></b><b></b><span>royalbarber.com.br</span></div><div class="rolagem" tabindex="0" aria-label="Página inteira no computador, role para ver"><img src="telas/pc-inteira.jpg" alt="Página inteira do site no computador, da capa ao rodapé" width="1440" height="5645" loading="lazy"></div></div>
+      <div class="tel"><div class="rolagem" tabindex="0" aria-label="Página inteira no celular, role para ver"><img src="telas/cel-inteira.jpg" alt="Página inteira do site no celular, da capa ao rodapé" width="585" height="13391" loading="lazy"></div></div>
+      <p class="dica">Role dentro das telas para ver a página inteira, como o cliente veria.</p>
+    </div>
+  </div>
+</section>
+
+<section class="folha" id="estrutura">
+  <div class="wrap">
+    <div class="cabec"><span>Royal · Proposta do site</span><span>03 · Seção por seção</span></div>
+    <h2>Sete partes, <span class="ouro">cada uma com uma função</span></h2>
+    <p class="intro">A página segue o caminho de quem está decidindo onde cortar: primeiro entende o que é a Royal, depois vê preço, confia nas avaliações e agenda. As imagens são da versão de celular.</p>
+
+    <div class="secoes">
+      <article class="secao-site">
+        <div class="secao-site__img"><img src="telas/cel-inicio.jpg" alt="Capa do site no celular" width="780" height="2372" loading="lazy"></div>
+        <div class="secao-site__txt">
+          <span class="secao-site__n">01</span>
+          <h3>Capa</h3>
+          <ul>
+            <li>O logo oficial da Royal, o mesmo do Instagram, e o botão "Agendar" sempre à mão: o topo acompanha a rolagem.</li>
+            <li>No celular, o menu fica recolhido num botão e abre por cima da página, para o topo ocupar pouco espaço.</li>
+            <li>Diz logo de cara o que é e onde fica: barbearia no Parque 10, Manaus.</li>
+            <li>Dois caminhos: agendar horário ou ver serviços e preços.</li>
+            <li>Foto em preto e branco do barbeiro, com o selo "Royal · Manaus · desde 2025" girando.</li>
+          </ul>
+          <p class="porque"><b>Por que importa:</b> em poucos segundos o cliente sabe onde está e o que fazer. Quem chegou pelo Google não precisa procurar nada.</p>
+          <figure class="mini">
+            <div class="tel"><img src="telas/cel-menu.jpg" alt="Menu do celular aberto: Sobre, Serviços, Planos, Avaliações e Contato" width="780" height="1688" loading="lazy"></div>
+            <figcaption class="legenda"><b>Menu aberto</b>Um toque no botão mostra as seções; outro toque fecha.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="secao-site">
+        <div class="secao-site__img"><img src="telas/cel-sobre.jpg" alt="Seção Sobre a Royal no celular, com a faixa dourada e os números" width="780" height="3244" loading="lazy"></div>
+        <div class="secao-site__txt">
+          <span class="secao-site__n">02</span>
+          <h3>Sobre a Royal</h3>
+          <ul>
+            <li>A faixa dourada inclinada com "Atendimento VIP, Estilo, Excelência", o slogan das artes.</li>
+            <li>Um texto curto sobre a barbearia e uma foto do salão.</li>
+            <li>Quatro números: desde 2025, nota 5,0 no Google, planos a partir de R$ 89,90 e atendimento de segunda a sábado.</li>
+          </ul>
+          <p class="porque"><b>Por que importa:</b> dá confiança antes do preço. A nota máxima no Google é o maior trunfo da Royal e aparece logo no começo.</p>
+        </div>
+      </article>
+
+      <article class="secao-site">
+        <div class="secao-site__img"><img src="telas/cel-servicos.jpg" alt="Seção Serviços e preços no celular, com cards que arrastam para o lado" width="780" height="1524" loading="lazy"></div>
+        <div class="secao-site__txt">
+          <span class="secao-site__n">03</span>
+          <h3>Serviços &amp; preços</h3>
+          <ul>
+            <li>Os 10 serviços da tabela, de acabamento (R$ 20) a corte + barba + sobrancelha (R$ 85).</li>
+            <li>Um card por serviço, com foto e preço; no celular o cliente arrasta para o lado, no computador usa as setas.</li>
+            <li>O botão "Escolher" leva direto para a agenda, com o serviço já marcado.</li>
+          </ul>
+          <p class="porque"><b>Por que importa:</b> a tabela que hoje está só numa arte fixada vira algo que o cliente toca e agenda.</p>
+        </div>
+      </article>
+
+      <article class="secao-site">
+        <div class="secao-site__img"><img src="telas/cel-planos.jpg" alt="Seção de planos no celular: Plano VIP e Plano Royal" width="780" height="2438" loading="lazy"></div>
+        <div class="secao-site__txt">
+          <span class="secao-site__n">04</span>
+          <h3>Planos de assinatura</h3>
+          <ul>
+            <li>Plano VIP (segunda a quarta): corte R$ 89,90 e corte + barba R$ 129,90 por mês.</li>
+            <li>Plano Royal (segunda a sábado): corte R$ 109,90 e corte + barba R$ 189,90 por mês, em destaque.</li>
+            <li>O botão de cada plano abre o WhatsApp com a mensagem "Tenho interesse no Plano…".</li>
+          </ul>
+          <p class="porque"><b>Por que importa:</b> cada assinante é dinheiro garantido todo mês. Agora o plano tem uma página e um botão para assinar.</p>
+        </div>
+      </article>
+
+      <article class="secao-site">
+        <div class="secao-site__img"><img src="telas/cel-avaliacoes.jpg" alt="Seção Avaliações no celular, com três avaliações e o botão Avalie no Google" width="780" height="2294" loading="lazy"></div>
+        <div class="secao-site__txt">
+          <span class="secao-site__n">05</span>
+          <h3>Avaliações</h3>
+          <ul>
+            <li>A nota 5,0 e três avaliações reais deixadas no Google por clientes da Royal.</li>
+            <li>No fim, o botão "Avalie no Google" para quem já cortou deixar a sua.</li>
+          </ul>
+          <p class="porque"><b>Por que importa:</b> mostra o que outros clientes acham e ajuda a sair das 12 avaliações. O Google mostra primeiro quem tem mais avaliações recentes.</p>
+        </div>
+      </article>
+
+      <article class="secao-site">
+        <div class="secao-site__img"><img src="telas/cel-agendar.jpg" alt="Agenda no celular com serviço, dia e horário escolhidos e o botão Confirmar no WhatsApp" width="780" height="2898" loading="lazy"></div>
+        <div class="secao-site__txt">
+          <span class="secao-site__n">06</span>
+          <h3>Agendamento</h3>
+          <ul>
+            <li>Três toques: serviço, dia e horário.</li>
+            <li>Os dias vêm com data ("Amanhã · 04/12") e só aparecem horários em que a Royal está aberta, sem a hora do almoço. No dia de hoje, os horários que já passaram somem.</li>
+            <li>O botão monta a mensagem e abre o WhatsApp: "Olá, Royal! Quero agendar: corte + barba, sexta (04/12) às 17:00. (pelo site)".</li>
+            <li>Quem confirma o horário continua sendo a barbearia, na conversa de sempre.</li>
+          </ul>
+          <p class="porque"><b>Por que importa:</b> o pedido chega completo, sem aquele vai e vem de "que horas tem?". E o "(pelo site)" mostra quantos clientes vieram pela página.</p>
+          <div class="navegador"><div class="navegador__barra"><b></b><b></b><b></b><span>royalbarber.com.br/#agendar</span></div><img src="telas/pc-agenda.jpg" alt="Agenda no computador" width="2160" height="1350" loading="lazy"></div>
+        </div>
+      </article>
+
+      <article class="secao-site">
+        <div class="secao-site__img"><img src="telas/cel-contato.jpg" alt="Seção Contato no celular, com endereço, telefone, horário e mapa" width="780" height="2996" loading="lazy"></div>
+        <div class="secao-site__txt">
+          <span class="secao-site__n">07</span>
+          <h3>Contato e mapa</h3>
+          <ul>
+            <li>Endereço, telefone que liga com um toque e o botão "Abrir no Google Maps".</li>
+            <li>Tabela de horário de funcionamento, a mesma que a agenda usa.</li>
+            <li>O mapa da Av. Maneca Marques, no tom escuro do site.</li>
+            <li>Rodapé com o logo, o CNPJ e o endereço da Royal, e o ícone do Instagram.</li>
+          </ul>
+          <p class="porque"><b>Por que importa:</b> quem nunca foi chega sem erro, e o horário fica certo num lugar só.</p>
+          <div class="navegador"><div class="navegador__barra"><b></b><b></b><b></b><span>royalbarber.com.br/#contato</span></div><img src="telas/pc-contato.jpg" alt="Contato e mapa no computador" width="2160" height="1350" loading="lazy"></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="folha folha--escura" id="junto">
+  <div class="wrap">
+    <div class="cabec"><span>Royal · Proposta do site</span><span>04 · O que vem junto</span></div>
+    <h2>O que não aparece na tela, <span class="ouro">mas trabalha pela Royal</span></h2>
+    <div class="junto">
+      <div class="item item--destaque"><h3>Botão do WhatsApp sempre à mão</h3><p>No celular, um botão redondo fica no canto da tela enquanto o cliente rola. Some na capa e na agenda, para não atrapalhar.</p><small>Igarapé e Tapajós</small></div>
+      <div class="item"><h3>Perfil do Google em ordem</h3><p>O link do site no lugar do encurtador, o mesmo nome do Instagram, horários certos e fotos novas.</p><small>Igarapé e Tapajós</small></div>
+      <div class="item"><h3>Aparecer melhor no Google</h3><p>Endereço, horário e preços no formato que o Google lê, e o título com "barbearia no Parque 10". Ao mandar o link no WhatsApp, aparece uma prévia com foto.</p><small>Tapajós</small></div>
+      <div class="item"><h3>Mais avaliações</h3><p>Além do botão no site, um QR code impresso para o balcão: o cliente aponta a câmera e cai direto na tela de avaliar.</p><small>Tapajós</small></div>
+      <div class="item"><h3>Saber de onde vem o cliente</h3><p>Contagem de quantas pessoas abriram o WhatsApp pelo site, por agendamento e por plano, com Google Analytics e Pixel da Meta.</p><small>Tapajós</small></div>
+      <div class="item"><h3>Fácil de manter em dia</h3><p>Preços, planos e horários ficam num lugar só. Mudou um valor, muda no site inteiro, sem caçar texto por texto.</p><small>Igarapé e Tapajós</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="folha" id="investimento">
+  <div class="wrap">
+    <div class="cabec"><span>Royal · Proposta do site</span><span>05 · Investimento</span></div>
+    <h2>Preço fechado, <span class="ouro">com hospedagem do 1º ano inclusa</span></h2>
+    <p class="intro">Os pacotes são os da tabela da Mocoronga Studio. Recomendamos o Tapajós: é a página completa que aparece nesta proposta, com as sete partes e tudo o que vem junto.</p>
+    <div class="pacotes">
+      <div class="pac">
+        <div class="pac__topo"><h3>Igarapé</h3></div>
+        <p class="pac__resumo">Landing page de 1 página, até 5 seções</p>
+        <div class="valor">R$ 1.000</div>
+        <ul>
+          <li>Capa, serviços e preços, planos, agendamento e contato com mapa</li>
+          <li>Agenda pelo WhatsApp em 3 toques</li>
+          <li>Botão fixo de WhatsApp com mensagem pronta</li>
+          <li>Versão para celular</li>
+          <li>Perfil do Google em ordem</li>
+          <li>Hospedagem do 1º ano inclusa</li>
+          <li>1 rodada de ajustes</li>
+        </ul>
+        <div class="pac__prazo">Prazo: 5 dias úteis</div>
+      </div>
+      <div class="pac pac--rec">
+        <div class="pac__topo"><h3>Tapajós</h3><span class="selo">Recomendado</span></div>
+        <p class="pac__resumo">A página completa desta proposta</p>
+        <div class="valor">R$ 1.690</div>
+        <ul>
+          <li>Tudo do Igarapé</li>
+          <li class="mais">As 7 seções, com Sobre e Avaliações</li>
+          <li class="mais">Textos escritos por nós</li>
+          <li class="mais">Botão "Avalie no Google" e QR code para o balcão</li>
+          <li class="mais">Dados para o Google e prévia com foto no WhatsApp</li>
+          <li class="mais">Google Analytics e Pixel da Meta, com contagem de cliques</li>
+          <li>Hospedagem do 1º ano inclusa</li>
+          <li>2 rodadas de ajustes</li>
+        </ul>
+        <div class="pac__prazo">Prazo: 7 dias úteis</div>
+      </div>
+      <div class="pac">
+        <div class="pac__topo"><h3>Plano Cuidado</h3></div>
+        <p class="pac__resumo">Opcional, para o site seguir em dia depois da entrega</p>
+        <div class="valor">R$ 99<small>/mês</small></div>
+        <ul>
+          <li>Hospedagem a partir do 2º ano</li>
+          <li>Até 3 alterações pequenas por mês: texto, preço, foto, horário</li>
+          <li>Checagem mensal do WhatsApp</li>
+          <li>Backup da página</li>
+          <li>Relatório mensal de visitas e cliques</li>
+        </ul>
+        <div class="pac__prazo">Cliente fundador: 3 meses grátis</div>
+      </div>
+    </div>
+    <div class="condicoes">
+      <div><h3>Condições</h3><ul><li>50% na entrada, para começar, e 50% na entrega</li><li>Pix, cartão ou parcelado</li><li>Ajustes além das rodadas inclusas são combinados antes, com valor fechado</li><li>Proposta válida até 18 de dezembro de 2026</li></ul></div>
+      <div><h3>Por conta da Royal</h3><ul><li>Domínio .com.br (o endereço, ex.: royalbarber.com.br): cerca de R$ 40 por ano, registrado no nome da Royal, direto no Registro.br</li><li>Como a Royal é cliente fundador, ganha 3 meses do Plano Cuidado sem custo; depois, segue só se quiser</li></ul></div>
+    </div>
+    <p class="conta"><b>Para comparar:</b> um único assinante do Plano Royal (R$ 109,90 por mês) paga o Tapajós em cerca de 15 meses. Ou 23 atendimentos de corte + barba.</p>
+  </div>
+</section>
+
+<section class="folha folha--escura" id="prazo">
+  <div class="wrap">
+    <div class="cabec"><span>Royal · Proposta do site</span><span>06 · Prazo e etapas</span></div>
+    <h2>No ar em 7 dias úteis</h2>
+    <p class="intro">No Tapajós (5 no Igarapé), contados a partir do dia em que recebemos o material da lista abaixo. Como o site já está montado, o trabalho é colocar as fotos, confirmar as informações e publicar.</p>
+    <ol class="tempo">
+      <li><b>Aprovação</b>Você escolhe o pacote e paga a primeira parte.</li>
+      <li><b>Material</b>Você manda fotos, logo e horários.</li>
+      <li><b>Versão para revisar</b>Você recebe o link e mexe no seu celular.</li>
+      <li><b>Ajustes</b>2 rodadas no Tapajós (1 no Igarapé) em textos, fotos e preços.</li>
+      <li><b>No ar</b>Publicamos no endereço próprio e trocamos o link do Google e da bio do Instagram.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="folha" id="lista">
+  <div class="wrap">
+    <div class="cabec"><span>Royal · Proposta do site</span><span>07 · Para começar</span></div>
+    <h2>O que precisamos de você</h2>
+    <ul class="check">
+      <li>Fotos do salão, dos barbeiros e de cortes, ou autorização para usar as do Instagram</li>
+      <li>Logo em arquivo (PNG com fundo transparente ou SVG)</li>
+      <li>Horário de sábado, e se quinta fecha às 19h ou às 20h</li>
+      <li>Agendamento: continua pelo WhatsApp ou vai usar um app de agenda?</li>
+      <li>Acesso ao perfil do Google (nos adicionar como gerente)</li>
+      <li>O endereço do site (sugestão: royalbarber.com.br)</li>
+      <li>Ler e aprovar o texto da parte "Sobre"</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="fecho">
+  <div class="wrap">
+    <div>
+      <h2>Para aprovar, é só responder com o pacote escolhido</h2>
+      <p>Com o material em mãos, o site da Royal entra no ar em até 7 dias úteis e o link quebrado do Google sai de cena.</p>
+    </div>
+    <a class="btn" href="https://wa.me/5521960994201?text=Oi!%20Vi%20a%20proposta%20do%20site%20da%20Royal%20e%20quero%20conversar." target="_blank" rel="noopener"><span>Responder no WhatsApp</span></a>
+  </div>
+</footer>
+<div class="wrap assinatura">Mocoronga Studio · Proposta para a Royal Barbershop · 3 de dezembro de 2026</div>
+
+</body>
+</html>
