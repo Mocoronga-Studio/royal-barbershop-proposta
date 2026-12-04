@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Royal Barbershop | Barbearia no Parque 10, Manaus</title>
+  <meta name="description" content="Barbearia no Parque 10, Manaus. Corte masculino, degradê, barba e planos de assinatura. Agende pelo WhatsApp.">
+  <meta name="theme-color" content="#0C0C0C">
+  <!-- TROCAR o domínio abaixo (canonical, og:url e SITE_URL no js/main.js) se o endereço final não for royalbarber.com.br -->
+  <link rel="canonical" href="https://royalbarber.com.br/">
+  <!-- TROCAR: protótipo fora do Google enquanto está em aprovação. Apagar esta linha quando o site for ao ar no domínio próprio. -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="img/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+  <!-- Prévia quando o link é compartilhado no WhatsApp, Instagram e Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Royal Barbershop">
+  <meta property="og:title" content="Royal Barbershop | Barbearia no Parque 10, Manaus">
+  <meta property="og:description" content="Corte, degradê e barba no Parque 10. Planos de assinatura a partir de R$ 89,90. Agende pelo WhatsApp.">
+  <meta property="og:url" content="https://royalbarber.com.br/">
+  <!-- Se o preço dos planos mudar, atualize o "a partir de R$ 89,90" do og:description acima (o WhatsApp não lê o JS) -->
+  <!-- PENDENTE: quando houver fotos reais, gerar img/og-royal.jpg (1200x630) e ativar as duas linhas abaixo -->
+  <!-- <meta property="og:image" content="https://royalbarber.com.br/img/og-royal.jpg"> -->
+  <!-- <meta name="twitter:card" content="summary_large_image"> -->
+
+  <!-- Os dados da barbearia para o Google (JSON-LD) são montados pelo js/main.js a partir de HORARIO e SERVICOS -->
+
+  <!-- MEDIÇÃO: cole aqui o código do Google Analytics (gtag.js) e, se quiser, o Pixel da Meta.
+       O js/main.js já envia os eventos clique_whatsapp, clique_telefone, clique_avaliar e clique_mapa. -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="container topo__linha">
+    <a href="#inicio" class="logo">
+      <img class="logo__img" src="img/logo-royal.png" alt="Royal Barbershop, desde 2025" width="480" height="330">
+    </a>
+    <nav class="menu" id="menu" aria-label="Seções">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#planos">Planos</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="topo__acoes">
+      <a href="#agendar" class="btn-seta" data-evento="clique_agendar" data-origem="topo">
+        <span class="btn-seta__texto">Agendar</span>
+      </a>
+      <!-- Só aparece no celular: abre e fecha o menu -->
+      <button type="button" class="menu-botao" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="container topo__brilho"><div class="linha-ouro"></div></div>
+</header>
+
+<main>
+
+<section id="inicio" class="container hero">
+  <div class="hero__texto">
+    <h1 class="hero__h1">
+      <span class="rotulo">BARBEARIA NO PARQUE 10 · MANAUS</span>
+      <span class="titulo titulo--hero" aria-hidden="true">Royal<br><span class="ouro">Barbershop</span></span>
+      <span class="sr-only">Royal Barbershop</span>
+    </h1>
+    <p class="hero__desc">Corte masculino, degradê e barba no Parque 10. Atendimento VIP, ambiente confortável e cerveja gelada enquanto você espera.</p>
+    <div class="botoes">
+      <a href="#agendar" class="btn btn--ouro">AGENDAR HORÁRIO</a>
+      <a href="#servicos" class="btn btn--contorno">SERVIÇOS E PREÇOS</a>
+    </div>
+    <p class="hero__rolar">—— ROLE PARA BAIXO</p>
+  </div>
+  <div class="hero__foto foto">
+    <!-- TROCAR: foto P&B do barbeiro ou de um cliente -->
+    <p class="foto__aviso">[FOTO P&amp;B DO BARBEIRO<br>OU DE UM CLIENTE]</p>
+    <div class="selo">
+      <svg role="img" aria-label="Selo Royal Manaus desde 2025" width="112" height="112" viewBox="0 0 112 112">
+        <defs><path id="anel" d="M56,56 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs>
+        <text fill="#C9A24A" font-size="10" letter-spacing="3" font-family="Inter, sans-serif" font-weight="600"><textPath href="#anel">ROYAL · MANAUS · DESDE 2025 ·</textPath></text>
+        <path d="M42 62l3-14 6 6 5-9 5 9 6-6 3 14z" fill="none" stroke="#C9A24A" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="hero__local">Manaus<br>Parque 10<br><small>DESDE 2025</small></div>
+  </div>
+</section>
+
+<div class="faixa" aria-hidden="true">
+  <div class="faixa__trilho">ROYAL BARBERSHOP ✦ ATENDIMENTO VIP ✦ ESTILO ✦ EXCELÊNCIA ✦ ROYAL BARBERSHOP ✦ ATENDIMENTO VIP ✦ ESTILO ✦ EXCELÊNCIA ✦ ROYAL BARBERSHOP ✦ ATENDIMENTO VIP ✦ ESTILO ✦ EXCELÊNCIA ✦</div>
+</div>
+
+<section id="sobre" class="container secao">
+  <div class="sobre">
+    <h2 class="titulo titulo--grande">Sobre<br><span class="ouro">a Royal</span></h2>
+    <div class="sobre__texto">
+      <p>A Royal abriu em 2025 no Parque 10 com uma ideia simples: barbearia é lugar de sair renovado e bem tratado.</p>
+      <p>Ambiente bonito e confortável, profissionais que fazem questão de te receber bem e o corte saindo do jeito que você pediu.</p>
+      <a href="#agendar" class="btn btn--contorno btn--pequeno">MARQUE SUA VISITA</a>
+    </div>
+    <div class="foto sobre__foto">
+      <!-- TROCAR: foto do salão -->
+      <p class="foto__aviso">[FOTO DO SALÃO]</p>
+    </div>
+  </div>
+  <div class="numeros">
+    <div class="numero"><p class="numero__rotulo">Desde</p><p class="numero__valor">2025</p></div>
+    <div class="numero numero--creme"><p class="numero__rotulo">Nota no Google</p><p class="numero__valor" data-dado="nota">5,0</p></div>
+    <div class="numero"><p class="numero__rotulo">Planos a partir de</p><p class="numero__valor" data-dado="planos-a-partir">R$ 89,90</p></div>
+    <div class="numero"><p class="numero__rotulo">Atendimento</p><p class="numero__valor ouro" data-dado="atendimento">Seg–Sáb</p></div>
+  </div>
+</section>
+
+<section id="servicos" class="secao secao--escura">
+  <div class="container">
+    <div class="cabecalho-secao">
+      <h2 class="titulo titulo--grande">Serviços<br><span class="ouro">&amp; preços</span></h2>
+      <div class="cabecalho-secao__lado">
+        <p class="cabecalho-secao__nota">Arraste para o lado e toque em “Escolher” para levar o serviço direto ao agendamento.</p>
+        <!-- Setas para passar os cards no computador (no celular, o cliente arrasta com o dedo) -->
+        <div class="setas">
+          <button type="button" class="seta" data-direcao="-1" aria-controls="cards" aria-label="Serviços anteriores">←</button>
+          <button type="button" class="seta" data-direcao="1" aria-controls="cards" aria-label="Próximos serviços">→</button>
+        </div>
+      </div>
+    </div>
+    <!-- Os cards são gerados pelo js/main.js a partir da lista SERVICOS -->
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section id="planos" class="container secao">
+  <p class="rotulo">/ ASSINATURA MENSAL</p>
+  <h2 class="titulo titulo--medio">Seu estilo <span class="ouro">sempre em dia</span></h2>
+  <!-- Os planos são gerados pelo js/main.js a partir da lista PLANOS -->
+  <div class="planos" id="planos-lista"></div>
+</section>
+
+<section id="avaliacoes" class="secao secao--escura">
+  <div class="container">
+    <div class="cabecalho-secao">
+      <h2 class="titulo titulo--grande">Avaliações</h2>
+      <div class="nota"><span class="nota__valor" data-dado="nota">5,0</span><span class="nota__info"><span class="ouro">★★★★★</span><br>no Google</span></div>
+    </div>
+    <div class="depoimentos">
+      <blockquote class="depoimento"><p>“Profissionais muito educados e fazem de tudo pra te acolher no ambiente, além da cerveja gelada.”</p><cite>— Diogo T.</cite></blockquote>
+      <blockquote class="depoimento depoimento--creme"><p>“Barbearia de primeira! Sempre muito bem atendido e saindo com um corte sensacional.”</p><cite>— Yan T.</cite></blockquote>
+      <blockquote class="depoimento"><p>“Lugar muito bonito e confortável, com um belo profissional fazendo os cortes.”</p><cite>— Dani</cite></blockquote>
+    </div>
+    <div class="avaliar">
+      <p class="avaliar__texto">Já cortou com a gente? Sua avaliação ajuda outros clientes a encontrar a Royal.</p>
+      <a class="btn btn--ouro" data-avaliar data-evento="clique_avaliar" data-origem="secao_avaliacoes" href="#" target="_blank" rel="noopener">AVALIE NO GOOGLE</a>
+    </div>
+  </div>
+</section>
+
+<section id="agendar" class="container secao">
+  <h2 class="titulo titulo--grande">Agende <span class="ouro">seu horário</span></h2>
+  <p class="secao__desc">Escolha abaixo e a mensagem vai pronta para o nosso WhatsApp.</p>
+  <div class="agenda">
+    <div><p class="agenda__passo" id="passo-servico">01 · SERVIÇO</p><div class="opcoes" id="opcoes-servico" role="group" aria-labelledby="passo-servico"></div></div>
+    <div><p class="agenda__passo" id="passo-dia">02 · DIA</p><div class="opcoes" id="opcoes-dia" role="group" aria-labelledby="passo-dia"></div></div>
+    <div><p class="agenda__passo" id="passo-hora">03 · HORÁRIO</p><div class="opcoes" id="opcoes-hora" role="group" aria-labelledby="passo-hora" aria-live="polite"></div></div>
+    <div class="agenda__rodape">
+      <p class="agenda__resumo" id="resumo" aria-live="polite"></p>
+      <a href="#agendar" id="btn-confirmar" class="btn-seta btn-seta--cheio" rel="noopener">
+        <span class="btn-seta__texto">CONFIRMAR NO WHATSAPP</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="secao secao--borda">
+  <div class="container contato">
+    <div>
+      <h2 class="titulo titulo--medio">Contato</h2>
+      <p class="contato__end">Av. Maneca Marques, 443</p>
+      <p class="contato__info">Parque Dez de Novembro · Manaus, AM</p>
+      <p class="contato__info"><a class="contato__tel" href="tel:+5592986269030" data-evento="clique_telefone" data-origem="contato">(92) 98626-9030</a></p>
+      <a class="btn btn--contorno" href="https://www.google.com/maps/search/?api=1&amp;query=Royal+Barbearia+Av.+Maneca+Marques+443+Manaus" target="_blank" rel="noopener" data-evento="clique_mapa" data-origem="contato">ABRIR NO GOOGLE MAPS</a>
+    </div>
+    <div class="horario">
+      <p class="agenda__passo">HORÁRIO</p>
+      <!-- As linhas são geradas pelo js/main.js a partir de HORARIO; estas ficam se o JS não carregar -->
+      <div id="horario-linhas">
+        <div class="horario__linha"><span>Segunda a quarta</span><span>9h às 18h</span></div>
+        <div class="horario__linha"><span>Quinta e sexta</span><span>9h às 20h</span></div>
+        <div class="horario__linha"><span>Sábado</span><span class="ouro">[A CONFIRMAR]</span></div>
+        <div class="horario__linha"><span>Domingo</span><span class="apagado">Fechado</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="mapa">
+      <iframe title="Mapa: Royal Barbershop, Av. Maneca Marques, 443, Parque 10, Manaus"
+        src="https://www.google.com/maps?q=Av.+Maneca+Marques,+443+-+Parque+Dez+de+Novembro,+Manaus+-+AM,+69055-021&amp;output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="container rodape__linha">
+    <a href="#inicio" class="rodape__logo"><img src="img/logo-royal.png" alt="Royal Barbershop, desde 2025" width="480" height="330" loading="lazy"></a>
+    <!-- TROCAR: CNPJ e razão social reais. O número abaixo é só um espaço reservado. -->
+    <div class="rodape__dados">
+      <p>Royal Barbershop · CNPJ 00.000.000/0000-00</p>
+      <p>Av. Maneca Marques, 443 · Parque Dez de Novembro · Manaus, AM · 69055-021</p>
+      <p>© 2026 Royal Barbershop. Todos os direitos reservados.</p>
+    </div>
+    <a class="rodape__insta" href="https://www.instagram.com/royalbarber.oficial/" target="_blank" rel="noopener" aria-label="Instagram da Royal: @royalbarber.oficial" data-evento="clique_instagram" data-origem="rodape">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>
+    </a>
+  </div>
+</footer>
+
+<a class="whats-flutuante" data-whats="Olá, Royal! Quero agendar um horário." data-evento="clique_whatsapp" data-origem="botao_flutuante" href="#" aria-label="Agendar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.17c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+</a>
+
+<script src="js/main.js"></script>
+</body>
+</html>
